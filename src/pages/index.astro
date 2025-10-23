@@ -1,0 +1,32 @@
+---
+    import { StoryblokClient, apiPlugin } from "@storyblok/astro";
+
+    // Initialize Storyblok client with your token
+    const storyblok = new StoryblokClient({
+      accessToken: import.meta.env.STORYBLOK_TOKEN,
+        use: [apiPlugin],
+        });
+
+        // Fetch your home story (the default Story in Storyblok)
+        const { data } = await storyblok.get("cdn/stories/home", {
+          version: "draft", // shows unpublished changes too
+          });
+          ---
+
+          <html lang="en">
+            <head>
+                <meta charset="UTF-8" />
+                    <meta name="viewport" content="width=device-width" />
+                        <title>QuantaraX - Powered by Storyblok</title>
+                          </head>
+                            <body>
+                                <main style="font-family: sans-serif; text-align: center; margin-top: 5rem;">
+                                      <h1>{data.story.name}</h1>
+                                            <p>
+                                                    {data.story.content.body
+                                                              ? data.story.content.body[0]?.text || "Welcome to QuantaraX!"
+                                                                        : "No content found yet."}
+                                                                              </p>
+                                                                                  </main>
+                                                                                    </body>
+                                                                                    </html>
